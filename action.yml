@@ -1,0 +1,24 @@
+name: GAIA Code Review Trigger
+description: Securely requests a source-grounded GAIA pull-request review through GitHub OIDC.
+inputs:
+  gaia-url:
+    description: Public HTTPS API base URL including its path, for example https://api.example.com/v1.
+    required: true
+  audience:
+    description: OIDC audience configured by the GAIA backend.
+    required: false
+    default: gaia-code-review
+  pull-request-number:
+    description: Pull-request number for a trusted workflow_dispatch rerun.
+    required: false
+  event-action:
+    description: Server-known action for a trusted workflow_dispatch rerun.
+    required: false
+outputs:
+  review-id:
+    description: Durable GAIA review identifier.
+  check-url:
+    description: GitHub Check Run URL, when available.
+runs:
+  using: node24
+  main: dist/index.js

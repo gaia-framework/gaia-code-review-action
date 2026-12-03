@@ -1,0 +1,39 @@
+name: GAIA Code Review
+
+on:
+  workflow_call:
+    inputs:
+      gaia_url:
+        description: Public HTTPS API base URL including its path, for example https://api.example.com/v1.
+        required: true
+        type: string
+      pull_request_number:
+        description: Pull-request number supplied only by a trusted workflow_dispatch caller.
+        required: false
+        type: string
+        default: ''
+      event_action:
+        description: Server-known action supplied only by a trusted workflow_dispatch caller.
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: none
+  id-token: write
+
+jobs:
+  review:
+    if: >-
+      (github.event_name == 'pull_request_target' &&
+        (github.event.action != 'edited' || github.event.changes.base != null)) ||
+      (github.event_name == 'workflow_dispatch' &&
+        inputs.event_action == 'manual_rerun' && inputs.pull_request_number != '')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request GAIA review
+        uses: $/.
+        with:
+          gaia-url: ${{ inputs.gaia_url }}
+          pull-request-number: ${{ inputs.pull_request_number }}
+          event-action: ${{ inputs.event_action }}

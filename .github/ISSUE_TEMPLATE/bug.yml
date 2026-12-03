@@ -1,0 +1,26 @@
+name: Bug report
+description: Report unexpected action behavior with a sanitized example.
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: For a suspected vulnerability, use the [private reporting policy](https://github.com/gaia-framework/gaia-code-review-action/blob/main/SECURITY.md).
+  - type: input
+    id: revision
+    attributes:
+      label: Action version or workflow SHA
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic data. Omit credentials and private PR content.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true

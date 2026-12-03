@@ -1,0 +1,9 @@
+workflow: GitHubFlow/v1
+tag-prefix: '^[vV]?'
+next-version: 0.1.0
+update-build-number: false
+branches:
+  main:
+    regex: ^main$
+    increment: Patch
+    label: ''
