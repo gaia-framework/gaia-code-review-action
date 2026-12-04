@@ -26,6 +26,8 @@ For the original [v0.1.0 release](https://github.com/gaia-framework/gaia-code-re
 
 ## 3. Configure your GAIA backend
 
+These settings apply to Framework backends that accept a single commit-pinned workflow ref. If you run Framework `v1.0.0`, use the [backend setup instructions for that release](https://github.com/gaia-framework/gaia-code-review-action/blob/v0.1.0/README.md#3-configure-your-gaia-backend).
+
 The stock GAIA configuration reads these environment variables from your **backend deployment**.
 
 | Backend variable                      | What to supply                                                                                                                                       |
