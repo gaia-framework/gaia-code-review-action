@@ -1,3 +1,5 @@
+<!-- For fixes, features and docs, select develop as the base branch. See CONTRIBUTING.md for the release process. -->
+
 ## What changed?
 
 Describe the change and link the related issue, if any.

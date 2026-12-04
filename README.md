@@ -20,13 +20,9 @@ After creating the app, record its numeric **App ID** and its **slug** (the part
 
 ## 2. Choose the workflow version
 
-Choose a version from [GitHub Releases](https://github.com/gaia-framework/gaia-code-review-action/releases), review its [changelog](CHANGELOG.md), then resolve its tag to the full 40-character commit SHA. For example, to pin the initial release:
+Choose a version from [GitHub Releases](https://github.com/gaia-framework/gaia-code-review-action/releases). Copy the `CODE_REVIEW_APPROVED_WORKFLOW_REF=...` line from its release notes into your backend environment. Download `gaia-code-review.yml` from **Assets** on that same release. Its `uses:` line already points to the approved workflow and commit.
 
-```sh
-gh api repos/gaia-framework/gaia-code-review-action/commits/v0.1.0 --jq .sha
-```
-
-Use this SHA in both the backend configuration and the caller workflow. In the examples, replace `WORKFLOW_SHA` with it. The reusable workflow runs the bundled JavaScript from that same commit using GitHub.com's self-repository reference.
+For the original [v0.1.0 release](https://github.com/gaia-framework/gaia-code-review-action/releases/tag/v0.1.0), use the [caller template from that tag](https://github.com/gaia-framework/gaia-code-review-action/blob/v0.1.0/examples/gaia-code-review.yml) and replace `WORKFLOW_SHA` with `0b13ae6de6974e4d7a301c3ce2902f39feb3d718`. Use the complete resulting `uses:` value for the backend ref.
 
 ## 3. Configure your GAIA backend
 
@@ -39,27 +35,20 @@ The stock GAIA configuration reads these environment variables from your **backe
 | `CODE_REVIEW_GITHUB_APP_SLUG`         | App slug from step 1, without the `[bot]` suffix.                                                                                                    |
 | `CODE_REVIEW_GITHUB_WEBHOOK_SECRET`   | The secret you entered in the GitHub App's webhook settings. Inject it from your backend's secret store.                                             |
 | `CODE_REVIEW_GITHUB_PRIVATE_KEY_PATH` | Path to the downloaded PEM as seen by the backend process. For a container, mount the file read-only, for example at `/run/secrets/gaia-review.pem`. |
-| `CODE_REVIEW_APPROVED_WORKFLOW_REF`   | `gaia-framework/gaia-code-review-action/.github/workflows/review.yml@WORKFLOW_SHA`                                                                   |
-| `CODE_REVIEW_APPROVED_WORKFLOW_SHA`   | The same 40-character SHA by itself.                                                                                                                 |
+| `CODE_REVIEW_APPROVED_WORKFLOW_REF`   | The full workflow reference from step 2, including the 40-character commit SHA after `@`.                                                            |
 | `CODE_REVIEW_DEFAULT_MODEL`           | A provider-qualified model enabled on your backend. GAIA validates this default at startup.                                                          |
 
 If your deployment injects the PEM contents directly, use `CODE_REVIEW_GITHUB_PRIVATE_KEY` in place of the path. Supply exactly one key source. Configure the model provider's credentials on the backend as you would for GAIA chat.
+
+Older GAIA backends also require `CODE_REVIEW_APPROVED_WORKFLOW_SHA`. On those versions, set it to the commit after `@` in the ref. Upgrade the backend before removing that variable. A backend that supports ref-only configuration still checks an explicitly supplied SHA for a match.
 
 Restart the backend with these settings. In **GAIA Admin**, open **Code Review**, select **Sync installations**, and choose the installed repository. Select an active service user and a model available to it, then save the enabled repository binding in **Advisory** mode. This is where you choose which model reviews that repository.
 
 ## 4. Enable reviews in the target repository
 
-While the action repository is private, its administrator must grant access to the private consumer repositories in **Settings → Actions → General → Access**. The organization distribution is tested with a separate private caller repository. After public launch, anyone can reference the released workflow by SHA.
-
-1. Copy the [caller workflow](examples/gaia-code-review.yml) to `.github/workflows/gaia-code-review.yml` on the default branch of the repository you want reviewed. Replace `WORKFLOW_SHA` in its `uses` line with the SHA from step 2. The entire `uses` value must match the backend's approved workflow ref.
+1. Save the caller from step 2 as `.github/workflows/gaia-code-review.yml` on the default branch of each repository you want reviewed. Repositories using the same action version can share one backend pin. Install the GitHub App and enable a GAIA repository binding for each one.
 2. In that repository's **Settings**, open **Secrets and variables**, then **Actions**, then **Variables**. Add `GAIA_CODE_REVIEW_URL` with the public API base you used for the webhook, for example `https://api.example.com/v1`.
 3. Add the repository variable `GAIA_CODE_REVIEW_ENABLED` with the value `true` when you want reviews to start.
-
-If you have cloned this action, you can print the caller with the SHA already filled in. Run this from your checkout of the reviewed commit using macOS, Linux, or Git Bash, then save the output as the caller workflow.
-
-```sh
-sed "s/WORKFLOW_SHA/$(git rev-parse HEAD)/g" examples/gaia-code-review.yml
-```
 
 **The target repository needs no Actions secrets for this workflow.** GitHub issues a short-lived OIDC token for each dispatch. GAIA uses the App's private key on the backend to obtain installation tokens for reading changes and posting reviews. You do not need to create a personal access token or a GitHub App client secret.
 
@@ -71,11 +60,20 @@ The caller starts reviews when a PR opens, reopens, becomes ready, or changes ba
 
 A PR from a fork into your opted-in repository uses your repository's configuration and model budget. To pause workflow requests, set `GAIA_CODE_REVIEW_ENABLED` to `false`. To turn off **Re-review** as well, disable the repository binding in GAIA Admin.
 
+## Upgrade the review workflow
+
+Each deployment stays on its chosen version until its operator updates it.
+
+1. Copy the new release's ref to your backend configuration. If you still set `CODE_REVIEW_APPROVED_WORKFLOW_SHA`, update it to the new commit in the same change, or remove it if your backend supports ref-only pins.
+2. Restart or redeploy every backend instance serving review requests. Update the `uses:` line in each participating repository to the value in the new caller file, preserving any custom triggers.
+
+Coordinate the backend and caller updates because GAIA accepts one commit per workflow path at a time. A caller using the previous pin will receive an authorization error after the backend switches. Ordinary PRs and pushes require no pin updates.
+
 ## Development
 
 Use the Node version in `.node-version`. Run `npm ci` and `npm run all` to check formatting, lint, types, tests, and the reproducible Rollup bundle. Run `npm audit --audit-level=high` to check runtime and build dependencies.
 
-For pull requests, release preparation and local validation, see [Contributing](CONTRIBUTING.md). Community participation follows the [code of conduct](CODE_OF_CONDUCT.md). Report security issues through the [private reporting channel](SECURITY.md).
+Start a topic branch from `develop` and open your pull request against `develop`. See [Contributing](CONTRIBUTING.md) for fork setup, local checks, and release preparation. Community participation follows the [code of conduct](CODE_OF_CONDUCT.md). Report security issues through the [private reporting channel](SECURITY.md).
 
 ## License
 
