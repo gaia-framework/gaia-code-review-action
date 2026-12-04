@@ -21,7 +21,7 @@
     "package": "rimraf dist && rollup --config rollup.config.ts --configPlugin @rollup/plugin-typescript",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
     "release:prepare": "bash scripts/release.sh prepare",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc -p scripts"
   },
   "dependencies": {
     "@actions/core": "^3.0.0"
