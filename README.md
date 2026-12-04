@@ -40,8 +40,6 @@ The stock GAIA configuration reads these environment variables from your **backe
 
 If your deployment injects the PEM contents directly, use `CODE_REVIEW_GITHUB_PRIVATE_KEY` in place of the path. Supply exactly one key source. Configure the model provider's credentials on the backend as you would for GAIA chat.
 
-Older GAIA backends also require `CODE_REVIEW_APPROVED_WORKFLOW_SHA`. On those versions, set it to the commit after `@` in the ref. Upgrade the backend before removing that variable. A backend that supports ref-only configuration still checks an explicitly supplied SHA for a match.
-
 Restart the backend with these settings. In **GAIA Admin**, open **Code Review**, select **Sync installations**, and choose the installed repository. Select an active service user and a model available to it, then save the enabled repository binding in **Advisory** mode. This is where you choose which model reviews that repository.
 
 ## 4. Enable reviews in the target repository
@@ -64,7 +62,7 @@ A PR from a fork into your opted-in repository uses your repository's configurat
 
 Each deployment stays on its chosen version until its operator updates it.
 
-1. Copy the new release's ref to your backend configuration. If you still set `CODE_REVIEW_APPROVED_WORKFLOW_SHA`, update it to the new commit in the same change, or remove it if your backend supports ref-only pins.
+1. Copy the new release's ref to your backend configuration.
 2. Restart or redeploy every backend instance serving review requests. Update the `uses:` line in each participating repository to the value in the new caller file, preserving any custom triggers.
 
 Coordinate the backend and caller updates because GAIA accepts one commit per workflow path at a time. A caller using the previous pin will receive an authorization error after the backend switches. Ordinary PRs and pushes require no pin updates.
