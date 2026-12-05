@@ -108,3 +108,12 @@ jobs:
           if jq -e '.isDraft' "$state" > /dev/null; then
             gh release edit "$TAG" --draft=false
           fi
+
+  sync-develop:
+    needs: [verify, publish]
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: gaia-framework/.github/.github/workflows/sync-release.yml@66e45b91257aa3bbf0b8c35f3366330efc283ef1
+    with:
+      release-tag: ${{ needs.verify.outputs.tag }}
