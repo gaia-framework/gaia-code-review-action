@@ -1,7 +1,7 @@
 {
   "name": "gaia-code-review-action",
   "description": "Secure GitHub OIDC trigger for durable GAIA code reviews",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "private": true,
   "license": "MIT",
