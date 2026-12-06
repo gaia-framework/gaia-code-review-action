@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.2
+
+After the approved release publishes its pinned review-workflow asset, synchronize that release back into develop. Update the action package and changelog for the new release.
+
 ## v0.1.1
 
 Download `gaia-code-review.yml` from the release assets and copy the matching `CODE_REVIEW_APPROVED_WORKFLOW_REF` from the release notes. Both pin the reusable workflow to the same full commit SHA. The publisher downloads the asset and checks its contents before making the release visible. [Pinned caller workflow](https://github.com/gaia-framework/gaia-code-review-action/pull/3)
