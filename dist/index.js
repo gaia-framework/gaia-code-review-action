@@ -29786,7 +29786,11 @@ function normalizeGaiaUrl(rawUrl) {
         parsed.href.includes('#')) {
         throw new ActionFailure('gaia-url must be a valid HTTPS URL');
     }
-    return parsed.href.replace(/\/+$/, '');
+    const href = parsed.href;
+    let end = href.length;
+    while (href[end - 1] === '/')
+        end--;
+    return href.slice(0, end);
 }
 function parsePositiveInteger(rawValue) {
     if (!/^[1-9]\d*$/.test(rawValue)) {
