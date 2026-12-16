@@ -21,7 +21,7 @@ Use the issue forms for bugs or feature requests. Follow the [code of conduct](C
 Use the Node version in `.node-version`. From a fresh clone run:
 
 ```sh
-npm ci
+npm ci --ignore-scripts
 npm run all
 npm audit --audit-level=high
 git diff --exit-code -- dist/
