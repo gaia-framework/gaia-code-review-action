@@ -30,7 +30,7 @@ jobs:
 
       - name: Verify tests and bundled action
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm audit --audit-level=high
           npm run all
           git diff --exit-code -- dist/

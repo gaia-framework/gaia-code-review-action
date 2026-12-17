@@ -96,6 +96,14 @@ describe('normalizeGaiaUrl', () => {
     )
   })
 
+  it('preserves interior and encoded slashes and removes only the final run', () => {
+    const base = 'https://gaia.example.com'
+    const path = '/tenant//api/%2F'
+    expect(normalizeGaiaUrl(base)).toBe(base)
+    expect(normalizeGaiaUrl(base + path)).toBe(base + path)
+    expect(normalizeGaiaUrl(base + path + '/'.repeat(10_000))).toBe(base + path)
+  })
+
   it.each([
     'http://gaia.example.com',
     'not-a-url',

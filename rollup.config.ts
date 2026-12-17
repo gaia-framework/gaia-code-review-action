@@ -6,7 +6,8 @@ const normalizeGeneratedText = {
   name: 'normalize-generated-text',
   renderChunk(code) {
     return {
-      code: code.replace(/[ \t]+$/gm, ''),
+      // Only try the start of each run, even on long, indented lines.
+      code: code.replace(/(?<![ \t])[ \t]+$/gm, ''),
       map: null
     }
   }
