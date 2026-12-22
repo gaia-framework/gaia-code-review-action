@@ -1,5 +1,7 @@
 # GAIA Code Review Action
 
+[![Continuous integration on main](https://github.com/gaia-framework/gaia-code-review-action/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gaia-framework/gaia-code-review-action/actions/workflows/ci.yml) [![SonarQube Cloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=gaia-framework_gaia-code-review-action&metric=alert_status)](https://sonarcloud.io/dashboard?id=gaia-framework_gaia-code-review-action)
+
 Use your GAIA backend to review pull requests on GitHub. GitHub Actions sends the PR number to GAIA. Your backend reads the changes, runs the model you choose, and posts a review and a Check under your GitHub App's name. Model usage is billed to your provider account.
 
 **Set `GAIA_CODE_REVIEW_URL` to your public HTTPS API base, including the path.** For a stock GAIA backend at `https://example.com`, use `https://example.com/api/v1`. If your API is exposed at `https://api.example.com/v1`, use that exact value. The action appends `/code-reviews/triggers/github-actions`. Use the same base when registering the GitHub App webhook.
