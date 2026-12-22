@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.4
+
+The [README](https://github.com/gaia-framework/gaia-code-review-action/pull/18) now links to the latest CI results on `main` and the SonarQube Cloud quality gate. The action code and permissions are unchanged. Existing installations can keep their current workflow pin.
+
+[Compare v0.1.3 and v0.1.4](https://github.com/gaia-framework/gaia-code-review-action/compare/v0.1.3...v0.1.4)
+
 ## v0.1.3
 
 CI and release jobs now install dependencies with lifecycle scripts disabled. The action handles long trailing slash sequences in URLs in linear time, and the bundle build avoids rescanning long runs of whitespace. Includes updated regression tests and the rebuilt JavaScript bundle. [Implementation and tests](https://github.com/gaia-framework/gaia-code-review-action/pull/13)
