@@ -2,7 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const [revision, changelogPath, outputDirectory] = process.argv.slice(2)
-if (!revision || revision.length !== 40 || !/^[0-9a-f]+$/.test(revision)) {
+if (revision?.length !== 40 || !/^[0-9a-f]+$/.test(revision)) {
   throw new Error('Expected a full lowercase Git commit SHA.')
 }
 if (!changelogPath || !outputDirectory) {
