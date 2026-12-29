@@ -14,7 +14,9 @@ export function createRuntimeFixture(
   inputs: Readonly<Record<string, string>> = {}
 ): RuntimeFixture {
   const getInput = jest.fn((name: string) => inputs[name] ?? '')
-  const getIDToken = jest.fn(async (_audience: string) => 'signed-oidc-token')
+  const getIDToken = jest
+    .fn<(audience: string) => Promise<string>>()
+    .mockResolvedValue('signed-oidc-token')
   const setSecret = jest.fn((_secret: string) => undefined)
   const setOutput = jest.fn((_name: string, _value: string) => undefined)
   const info = jest.fn((_message: string) => undefined)
