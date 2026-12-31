@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.5
+
+This patch [updates test dependencies](https://github.com/gaia-framework/gaia-code-review-action/pull/27) to resolve audit findings and [simplifies the release checks and test token setup](https://github.com/gaia-framework/gaia-code-review-action/pull/24). The bundled action and workflow permissions are unchanged. Existing installations can keep their current pin.
+
+[Compare v0.1.4 and v0.1.5](https://github.com/gaia-framework/gaia-code-review-action/compare/v0.1.4...v0.1.5)
+
 ## v0.1.4
 
 The [README](https://github.com/gaia-framework/gaia-code-review-action/pull/18) now links to the latest CI results on `main` and the SonarQube Cloud quality gate. The action code and permissions are unchanged. Existing installations can keep their current workflow pin.
